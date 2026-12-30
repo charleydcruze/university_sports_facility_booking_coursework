@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.Scanner;
 
 // Handles reading and writing to and from files. Uses try and catch statements to handle errors during file handling.
 
@@ -25,6 +26,22 @@ public class FileManager { // Define file manager class.
         if (!file.exists()) { // If the file does not (!) exist.
             return members; // Returns an empty array if the file doesnt exist.
         }
+
+        try {
+            Scanner filereader = new Scanner(file); // Open file for reading.
+            while (reader.hasNextLine()) { // Loop while next line exists.
+                String line = reader.nextLine(); // Read next line while next line exists.
+                String[] parts = line.split(","); // Splits the input data into an array of strings using a comma to split each part.
+                if (parts.length == 5) { // If the length of the parts array is 5 which it should be for all data.
+                    members.add(new Member(parts[0], parts[1], parts[2], parts[3], parts[4])); // Then add the data to new Member record.
+                }
+            }
+            reader.close(); // Closes the scanner object outside of the loop as its an expensive process.
+
+        } catch (IOException e) {
+            System.out.println("Error loading members: " + e.getMessage()); // Print error message.
+        }
+        return members; // Return list of loaded data from the file.
     }
 
 
