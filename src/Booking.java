@@ -1,8 +1,9 @@
 public class Booking {
     private String BookingID; // Primary key.
-    private String MemberID; // Foreign key.
+    private String MemberID; // Foreign key. The booking is made by a member and owned by a member.
     private String Date;
     private String TimeSlot; // Timeslots for booking facilities.
+    private String FacilityID; // Foreign key. Each booking takes place in a facility.
 
     // Constructor
     public Booking(String BookingID, String MemberID, String Date, String TimeSlot){
@@ -10,6 +11,7 @@ public class Booking {
         this.MemberID = MemberID;
         this.Date = Date;
         this.TimeSlot = TimeSlot;
+        this.FacilityID = FacilityID;
     }
 
     // Get booking id function.
@@ -30,6 +32,11 @@ public class Booking {
     // Get timeslot.
     public String getTimeSlot() {
         return TimeSlot;
+    }
+
+    // Get FacilityID.
+    public String FacilityID() {
+        return FacilityID;
     }
 
     
