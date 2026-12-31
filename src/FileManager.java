@@ -60,8 +60,8 @@ public class FileManager { // Define file manager class.
     }
 
     // Loads Facilities array.
-    public static ArrayList<SportsFacility> loadFacilities(String Filename){
-        ArrayList<SportsFacility> facilities = new ArrayList<>(); // Create empty array list.
+    public static ArrayList<Facility> loadFacilities(String Filename){
+        ArrayList<Facility> facilities = new ArrayList<>(); // Create empty array list.
         File file = new File(Filename); // Create file object.
         if (!file.exists()) { // If the file does not (!) exist.
             return facilities; // Returns an empty array if the file doesnt exist.
@@ -73,7 +73,7 @@ public class FileManager { // Define file manager class.
                 String line = reader.nextLine(); // Read next line while next line exists.
                 String[] parts = line.split(","); // Splits the input data into an array of strings using a comma to split each part.
                 if (parts.length == 3) { // If the length of the parts array is 5 which it should be for all data.
-                    facilities.add(new SportsFacility(parts[0], parts[1], parts[2])); // Then add the data to new SportsFacility record.
+                    facilities.add(new Facility(parts[0], parts[1], parts[2])); // Then add the data to new SportsFacility record.
                 }
             }
             reader.close(); // Closes the scanner object outside of the loop as its an expensive process.
