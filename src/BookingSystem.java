@@ -158,6 +158,15 @@ public void viewAvailability(String facilityId, String date) { // View availabil
     }
 }
 
+public Member getMemberbyId(String memberId) { // Method to find and return a Member by ID.
+        for (Member m : members) { // Loop through the member list.
+            if (m.getMemberId().equalsIgnoreCase(memberId)) { // Check if the ID matches the inputted one.
+                return m; // Return the matching Member ID to the one signing in.
+            }
+        }
+        return null; // Return nothing if the member ID is not found.
+}
+
 private boolean memberExists(String memberId) { // Member exist method.
     for (Member m : members) { // Loops through the members arraylist.
         if (m.getMemberId().equalsIgnoreCase(memberId)) { // Check if the IDs match without case sensitivity.
