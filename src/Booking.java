@@ -6,12 +6,12 @@ public class Booking {
     private String FacilityID; // Foreign key. Each booking takes place in a facility.
 
     // Constructor
-    public Booking(String BookingID, String MemberID, String Date, String TimeSlot){
+    public Booking(String BookingID, String MemberID, String FacilityID, String Date, String TimeSlot) {
         this.BookingID = BookingID;
         this.MemberID = MemberID;
+        this.FacilityID = FacilityID;
         this.Date = Date;
         this.TimeSlot = TimeSlot;
-        this.FacilityID = FacilityID;
     }
 
     // Get booking id function.
@@ -35,7 +35,7 @@ public class Booking {
     }
 
     // Get FacilityID.
-    public String FacilityID() {
+    public String getFacilityID() {
         return FacilityID;
     }
 

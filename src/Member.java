@@ -15,7 +15,7 @@ public class Member {
     }
 
     // Get member ID.
-    public String getMemberID() {
+    public String getMemberId() {
         return MemberID;
     }
 
@@ -53,6 +53,6 @@ public class Member {
     public String toFileString() {
         return MemberID + "," + MemberName + "," + MemberEmail + "," + // Join MemberID MemberName and MemberEmail with commas.
                 TelephoneNumber + "," + MembershipType; // Join Telephone Number and Membership Type with commas.
-
+    }
 }
 

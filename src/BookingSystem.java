@@ -28,9 +28,9 @@ public class BookingSystem {
 
     // Load all data method.
     public void loadallData() {
-        members = FileManager.loadMembers(Members_File) // Runs load member method on Members_File file therefore loading member data.
-        facilities = FileManager.loadFacilities(Facilities_File) // Runs load facilities method on Facilities_File file therefore loading facility data.
-        bookings = FileManager.loadBookings(Bookings_File) // Runs load bookings method on Bookings_File file therefore loading bookings data.
+        members = FileManager.loadMembers(Members_File); // Runs load member method on Members_File file therefore loading member data.
+        facilities = FileManager.loadFacilities(Facilities_File); // Runs load facilities method on Facilities_File file therefore loading facility data.
+        bookings = FileManager.loadBookings(Bookings_File); // Runs load bookings method on Bookings_File file therefore loading bookings data.
 
         if (facilities.isEmpty()) { // Checks if facilities is empty.
             facilities.add(new Facility("F001", "Tennis Court A", "Tennis")); // Add tennis court record.
@@ -39,7 +39,7 @@ public class BookingSystem {
             facilities.add(new Facility("F004", "Pitch B", "Football")); // Add football pitch record.
             facilities.add(new Facility("F005", "Basketball Court", "Basketball")); // Add basketball pitch record.
 
-            FileManager.saveFacilities(facilities, Facilities_File) // Save default sports facilities. This is because only the facilities has native data the members and bookings are user-inputted.
+            FileManager.saveFacilities(facilities, Facilities_File); // Save default sports facilities. This is because only the facilities has native data the members and bookings are user-inputted.
 
         }
     }
@@ -72,7 +72,7 @@ public class BookingSystem {
                 return true; // Success.
             }
         }
-        System.out.println("Error: Member ID " + deletememberid + " not found.") // If the member id and deletememberid does not match then this error message is printed.
+        System.out.println("Error: Member ID " + deletememberid + " not found."); // If the member id and deletememberid does not match then this error message is printed.
         return false; // Failure.
     }
 
@@ -117,8 +117,8 @@ public class BookingSystem {
 
         for (Booking b : bookings) { // Loops through bookings arraylist.
             if (b.getFacilityID().equalsIgnoreCase(facilityId) && // If any of the facility ids match the attempted booking facility (they will)
-            b.getDate().equals(date)) && // AND if the date of any of the bookings match the attempted booking date
-            b.getTimeSlot().equals(timeslot)) { // AND if the timeslot of any of the bookings is also the same as the attempted booking.
+            b.getDate().equals(date) && // AND if the date of any of the bookings match the attempted booking date
+            b.getTimeSlot().equals(timeslot)); { // AND if the timeslot of any of the bookings is also the same as the attempted booking.
 
             System.out.println("Error: Facility " + facilityId + " is already booked on " + date + " at " + timeslot + "."); // Print booking error message.
             return false; // Returns false booking attempt.
@@ -130,7 +130,7 @@ public class BookingSystem {
     Booking newBooking = new Booking(bookingId, memberId, facilityId, date, timeslot); // Create booking object with all details.
     bookings.add(newBooking); // Add the object to the bookings array list.
 
-    System.out.println("\nBooking confirmed.") // Print booking confirmation title.
+    System.out.println("\nBooking confirmed."); // Print booking confirmation title.
     System.out.println(newBooking); // Prints the booking details.
     return true; // Success.
 }
@@ -147,7 +147,7 @@ public void viewAvailability(String facilityId, String date) { // View availabil
             boolean isBooked = false; // Created boolean isBooked and assigned false to it to track the booking status.
             for (Booking b : bookings) {
                 if (b.getFacilityID().equalsIgnoreCase(facilityId) && // If any of the facility ids match the queried facility (they will)
-                b.getDate().equals(date)) && // AND if the date of any of the bookings match the queried date
+                b.getDate().equals(date) && // AND if the date of any of the bookings match the queried date
                 b.getTimeSlot().equals(slot)) { // AND if the timeslot of any of the bookings is also the same as the queried details.
                 isBooked = true; // isBooked boolean is marked as true meaning the entered details are booked.
                 break; // Stops the loop.
@@ -178,7 +178,7 @@ private boolean memberExists(String memberId) { // Member exist method.
 
 private boolean facilityExists(String facilityId) { // Facility exist method.
     for (Facility f : facilities) { // Loops through the facilities arraylist.
-         if (f.getFacilityId().equalsIgnoreCase(facilityId)) { // Check if the IDs match without case sensitivity.
+         if (f.getFacilityID().equalsIgnoreCase(facilityId)) { // Check if the IDs match without case sensitivity.
             return true; // True and facility does exist.
          }
     }
