@@ -24,4 +24,9 @@ public class Facility {
     public String getFacilityType() {
         return FacilityType;
     }
+
+    public String toFileString() {
+        return FacilityID + "," + FacilityName + "," + FacilityType;
+    }
+
 }
