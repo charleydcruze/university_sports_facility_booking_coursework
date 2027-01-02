@@ -25,6 +25,11 @@ public class Facility {
         return FacilityType;
     }
 
+    @Override
+    public String toString() {
+        return "ID: " + FacilityID + " | Name: " + FacilityName + " | Type: " + FacilityType;
+    }
+    
     public String toFileString() {
         return FacilityID + "," + FacilityName + "," + FacilityType;
     }
